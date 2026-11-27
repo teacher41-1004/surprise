@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Surprise Package</title>
+<style>
+:root{--navy:#0a1630;--navy2:#142550;--amber:#ffb300;--w:#fff;box-sizing:border-box}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--navy);overflow:hidden;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;color:var(--w)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:radial-gradient(circle at 85% 10%,var(--navy2),var(--navy) 60%);overflow:hidden}
+.dot{position:absolute;border-radius:50%;background:var(--amber);opacity:.18}
+.star{position:absolute;color:var(--amber);opacity:.25;font-size:34px}
+header{height:130px;padding:20px 56px;display:flex;align-items:center;gap:40px;border-bottom:4px solid var(--amber);position:relative}
+h1{font-size:46px;letter-spacing:3px;color:var(--amber);white-space:nowrap}
+.prog{flex:1}
+.prog b{font-size:26px}
+.bar{height:16px;border-radius:8px;background:var(--navy2);border:2px solid var(--amber);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .4s}
+.score{font-size:30px;font-weight:700;border:3px solid var(--amber);border-radius:16px;padding:10px 26px;white-space:nowrap}
+main{display:flex;height:950px;padding:30px 56px 36px;gap:40px;position:relative}
+#left{width:45%;background:var(--navy2);border:3px solid var(--amber);border-radius:28px;padding:32px 40px;overflow:hidden}
+#left h3{color:var(--amber);font-size:24px;letter-spacing:3px;text-transform:uppercase;margin-bottom:18px}
+#left p{font-size:31px;line-height:1.5;margin-bottom:14px}
+#left p.t{font-weight:700;color:var(--amber);font-size:36px}
+#left .gift{font-size:200px;text-align:center;margin-top:120px}
+#left .hint{text-align:center;font-size:30px;opacity:.85}
+mark{background:var(--amber);color:var(--navy);padding:2px 6px;border-radius:6px;font-weight:700}
+#right{width:55%;display:flex;flex-direction:column}
+.qn{display:inline-block;align-self:flex-start;background:var(--amber);color:var(--navy);font-weight:800;font-size:26px;padding:6px 22px;border-radius:30px;margin-bottom:14px}
+.qt{font-size:34px;font-weight:700;line-height:1.35;min-height:96px;margin-bottom:12px}
+.qt small{display:block;font-size:26px;font-weight:400;opacity:.85;margin-bottom:6px}
+.opt{display:flex;align-items:center;gap:20px;width:100%;text-align:left;font:inherit;font-size:28px;color:var(--w);background:var(--navy2);border:3px solid var(--navy2);outline:2px solid #ffffff33;border-radius:18px;padding:11px 22px;margin-bottom:11px;cursor:pointer;transition:.15s}
+.opt span{flex:none;width:46px;height:46px;border-radius:50%;border:3px solid var(--amber);color:var(--amber);font-weight:800;display:grid;place-items:center}
+.opt:hover:not(:disabled){border-color:var(--amber);transform:translateX(6px)}
+.opt.sel{background:var(--amber);color:var(--navy);border-color:var(--amber)}
+.opt.sel span{background:var(--navy);color:var(--amber);border-color:var(--navy)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--amber);color:var(--navy);border-color:var(--w)}
+.opt.right span{background:var(--navy);color:var(--amber);border-color:var(--navy)}
+.opt.wrong{background:transparent;border:3px dashed var(--amber);text-decoration:line-through;opacity:.8}
+.btns{display:flex;gap:18px;margin:6px 0 12px}
+.btn{font:inherit;font-weight:800;font-size:26px;letter-spacing:1px;padding:14px 30px;border-radius:16px;border:3px solid var(--amber);background:var(--amber);color:var(--navy);cursor:pointer}
+.btn.alt{background:transparent;color:var(--amber)}
+.btn:disabled{opacity:.3;cursor:not-allowed}
+#fb{font-size:30px;font-weight:800;color:var(--amber);min-height:40px}
+#proof{margin-top:8px;border-left:8px solid var(--amber);background:var(--navy2);padding:12px 22px;font-size:25px;line-height:1.4;border-radius:0 14px 14px 0;display:none}
+#end{display:none;position:absolute;inset:130px 0 0;text-align:center;padding-top:60px}
+#end .big{font-size:150px;font-weight:900;color:var(--amber)}
+#end .msg{font-size:50px;font-weight:800;margin:14px 0 30px}
+.stats{display:flex;justify-content:center;gap:40px;margin-bottom:40px}
+.stats div{border:3px solid var(--amber);border-radius:22px;padding:20px 50px;font-size:30px}
+.stats b{display:block;font-size:60px;color:var(--amber)}
+</style></head><body>
+<div id="stage">
+<div class="dot" style="width:260px;height:260px;left:-80px;top:760px"></div>
+<div class="dot" style="width:140px;height:140px;right:-30px;top:520px"></div>
+<div class="star" style="left:1500px;top:150px">★</div><div class="star" style="left:760px;top:1000px">★</div><div class="star" style="left:30px;top:150px">✦</div>
+<header><h1>🎁 THE SURPRISE PACKAGE</h1>
+<div class="prog"><b id="pl">Question 1 of 10</b><div class="bar"><i id="pb"></i></div></div>
+<div class="score">Score: <span id="sc">0</span></div></header>
+<main id="game">
+<section id="left"></section>
+<section id="right">
+<div class="qn" id="qn"></div><div class="qt" id="qt"></div><div id="opts"></div>
+<div class="btns"><button class="btn" id="chk" disabled>CHECK ANSWER</button><button class="btn alt" id="prf" disabled>SHOW PROOF</button><button class="btn alt" id="nxt" disabled>NEXT QUESTION</button></div>
+<div id="fb"></div><div id="proof"></div>
+</section></main>
+<section id="end"><div class="big" id="pct"></div><div class="msg" id="msg"></div>
+<div class="stats"><div><b id="cr"></b>Correct</div><div><b id="wr"></b>Wrong</div><div><b id="ts"></b>Total Score</div></div>
+<button class="btn" id="again" style="font-size:34px;padding:20px 50px">PLAY AGAIN</button></section>
+</div>
+<script>
+const Q=[
+{l:"Reading Text",r:["~The Surprise Package","Dina came home from school and found a big box on the table.","“Wow! What’s this?” she cried.","Her mother smiled. “It’s from your uncle in Canada.”","Dina opened the box slowly. Inside was a beautiful red bicycle.","“No way! A bicycle for me?” she shouted, jumping up and down.","“I can’t believe it! I have asked for one for years.”","Then Dina saw a small card.","“Happy birthday, Dina,” she read.","“Oh, today is my birthday? I completely forgot!” she laughed.","That evening, Dina rode around the yard until the sun set.","“What a wonderful surprise!” she said to her mother."],
+q:"Which sentence from the story is an expression of surprise?",o:["“It’s from your uncle in Canada.”","“No way! A bicycle for me?”","Dina came home from school.","Her mother smiled.","Dina rode around the yard."],a:1,h:"“No way! A bicycle for me?”",p:"“No way!” is an expression of surprise. Dina says it because she never expected to get a bicycle as a gift."},
+{l:"Reading Text",r:["Dina opened the box and found a beautiful red bicycle inside.","“I can’t believe it!” Dina said."],q:"“I can’t believe it!” Dina said. What does this expression show?",o:["She does not believe her mother.","She is angry about the box.","She is very surprised by the gift.","She is tired of waiting.","She thinks the bicycle is broken."],a:2,h:"“I can’t believe it!”",p:"“I can’t believe it!” shows that Dina is very surprised and did not expect to receive the gift."},
+{l:"Reading Text",r:["Dina saw a small card inside the box.","“Happy birthday, Dina,” she read.","“Oh, today is my birthday? I completely forgot!” she laughed."],q:"How did Dina feel when she read the card?",o:["Annoyed because she forgot to thank her uncle.","Sad because her birthday was over.","Bored with the card.","Surprised because she had forgotten her birthday.","Afraid of the card."],a:3,h:"“Oh, today is my birthday? I completely forgot!”",p:"Dina is surprised because she only now realizes that today is her birthday. She had even forgotten it."},
+{l:"Situation",r:["Your friend shows you a photo of himself with a famous singer."],q:"What do you say to show surprise?",o:["“I don’t care.”","“That’s boring.”","“See you tomorrow.”","“Please be quiet.”","“Really? That’s amazing!”"],a:4,p:"“Really? That’s amazing!” expresses surprise and admiration when you see something unexpected."},
+{l:"Language Focus",r:[],q:"“You’ve got to be kidding!” means that the speaker ...",o:["wants to tell a joke.","is laughing at a friend.","is very surprised and finds it hard to believe something.","feels sleepy.","agrees completely."],a:2,p:"“You’ve got to be kidding!” is used when someone is very surprised and finds the news hard to believe."},
+{l:"Language Focus",r:[],q:"<small>“Goodness me, I didn’t know you could play the violin!”</small>Which part of the sentence is the exclamation of surprise?",o:["Goodness me","I didn’t know","you could play","the violin","play the violin"],a:0,p:"“Goodness me!” is an exclamation that shows surprise."},
+{l:"Language Focus",r:[],q:"Which expression is NOT used to show surprise?",o:["Wow!","No way!","Really?","That’s fine with me.","I can’t believe it!"],a:3,p:"“That’s fine with me” means “I don’t mind” or “That’s okay with me.” It shows agreement, not surprise."},
+{l:"Situation",r:["Your grandfather suddenly appears at your door. You did not know he was coming."],q:"What do you say?",o:["“Finally! I’ve been expecting you all day.”","“Grandpa! What a surprise! I didn’t expect you!”","“Good morning. How are you?”","“That’s too bad.”","“Thank you for the present.”"],a:1,p:"“What a surprise! I didn’t expect you!” is the best response because your grandfather’s arrival was unexpected."},
+{l:"Dialogue",r:["Read the dialogue.","~Rani: Guess what? I won first prize in the speech contest!","~Tom: You’re kidding! You were so nervous this morning.","~Rani: I know! I can hardly believe it myself."],q:"What can we infer from Tom’s expression “You’re kidding!”?",o:["Tom thinks Rani is telling a joke to make fun of him.","Tom is angry because Rani won.","Tom is surprised because he did not expect Rani to win.","Tom is bored with the news.","Tom wants to join the contest next year."],a:2,h:"You’re kidding!",p:"Tom says “You’re kidding!” because he is surprised that Rani won. He knew she was nervous earlier."},
+{l:"Dialogue",r:["Read the dialogue.","~Ben: I’m moving to Japan next month.","~Mia: __________","~Ben: Yes, my father got a new job there."],q:"Complete the dialogue with the most appropriate response.",o:["“Oh, I see. That’s what I expected.”","“Yes, I already know that.”","“That’s not important.”","“Sure. I’ll see you at school.”","“Really? I had no idea you were leaving!”"],a:4,p:"“Really? I had no idea you were leaving!” is a surprised reaction because Mia only just learned that Ben is moving to Japan."}];
+const $=id=>document.getElementById(id);let i=0,score=0,sel=-1,checked=false;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('stage').style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+function left(mark){const d=Q[i];let h=`<h3>${d.l}</h3>`;
+if(!d.r.length)h+=`<div class="gift">🎁</div><p class="hint">Think about the meaning, then choose the best answer.</p>`;
+d.r.forEach(t=>{let c='',x=t;if(x[0]=='~'){x=x.slice(1);if(i<8&&i!=8)c=' class="t"'}
+if(mark&&d.h&&x.includes(d.h))x=x.replace(d.h,`<mark>${d.h}</mark>`);
+if(x.startsWith('Rani:')||x.startsWith('Tom:')||x.startsWith('Ben:')||x.startsWith('Mia:')){const k=x.indexOf(':');x=`<b style="color:var(--amber)">${x.slice(0,k+1)}</b>${x.slice(k+1)}`;c=''}
+h+=`<p${c}>${x}</p>`});$('left').innerHTML=h}
+function show(){const d=Q[i];sel=-1;checked=false;
+$('pl').textContent=`Question ${i+1} of 10`;$('pb').style.width=(i/10*100)+'%';$('sc').textContent=score;
+$('qn').textContent='QUESTION '+(i+1);$('qt').innerHTML=d.q;
+$('opts').innerHTML=d.o.map((t,k)=>`<button class="opt" data-k="${k}"><span>${'ABCDE'[k]}</span>${t}</button>`).join('');
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(checked)return;sel=+b.dataset.k;document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));$('chk').disabled=false});
+$('chk').disabled=true;$('prf').disabled=true;$('nxt').disabled=true;$('nxt').textContent=i==9?'SEE MY SCORE':'NEXT QUESTION';
+$('fb').textContent='';$('proof').style.display='none';left(false)}
+$('chk').onclick=()=>{if(sel<0||checked)return;checked=true;const d=Q[i],ok=sel==d.a;if(ok)score++;
+document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;b.classList.remove('sel');if(k==d.a)b.classList.add('right');else if(k==sel)b.classList.add('wrong')});
+$('fb').textContent=(ok?'✔ Correct! Excellent job!':'✘ Not quite! Keep learning!')+'  Answer: '+'ABCDE'[d.a];
+$('sc').textContent=score;$('chk').disabled=true;$('prf').disabled=false;$('nxt').disabled=false};
+$('prf').onclick=()=>{if(!checked)return;const p=$('proof');p.innerHTML='<b style="color:var(--amber)">PROOF:</b> '+Q[i].p;p.style.display='block';left(true)};
+$('nxt').onclick=()=>{if(!checked)return;if(i<9){i++;show()}else finish()};
+function finish(){$('game').style.display='none';$('end').style.display='block';$('pb').style.width='100%';
+const p=score*10;$('pct').textContent=p+'%';$('cr').textContent=score;$('wr').textContent=10-score;$('ts').textContent=score+' / 10';
+$('msg').textContent=p>=90?'Amazing! You are a Surprise Expert!':p>=70?'Great Job! Keep Practicing!':p>=50?'Good Try! You Can Do Better!':'Keep Learning! Don’t Give Up!'}
+$('again').onclick=()=>{i=0;score=0;$('end').style.display='none';$('game').style.display='flex';show()};
+show();
+</script></body></html>
